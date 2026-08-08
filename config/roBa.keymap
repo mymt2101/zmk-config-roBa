@@ -332,8 +332,9 @@
             sensor-bindings = <&encoder_vol_down_up>;
         };
 
-        // MOUSE層はMac用ショートカットに一本化(旧APPLE_MOUSEの条件付きレイヤーは廃止)。
-        // 上段の LC(LEFT/RIGHT) はMacのデスクトップ切替、LG(TAB) はCmd+Tab。
+        // MOUSE層はMac用に一本化(旧APPLE_MOUSEの条件付きレイヤーは廃止)。
+        // 上段のショートカット(デスクトップ切替/Cmd+Tab/Cmd+W)は運用を固めてから
+        // 入れ直す予定なので、いまは透過にしてある。中下段のマウスボタンは現役。
 
         MOUSE {
             bindings = <
