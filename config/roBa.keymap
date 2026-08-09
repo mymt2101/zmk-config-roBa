@@ -81,18 +81,6 @@
             layers = <L_WIN>;
         };
 
-        // 右手だけでスクロール: マウス操作中(内側列のSQTホールド=MOUSE層)に
-        // L と ; を同時ホールドすると L_SCROLL が乗り、トラックボールがスクロールに
-        // 化ける(scroll-layers=<L_SCROLL>)。離すと即MOUSE層に戻る。L/; の単押しは
-        // MB2/透過のまま(遅延ゼロ)。マウス層限定なので通常入力には影響しない。
-        // L(20)と;(21)はホーム行で隣同士なので同時押ししやすい。
-
-        scroll_hold {
-            bindings = <&mo L_SCROLL>;
-            key-positions = <20 21>;
-            layers = <L_MOUSE>;
-            timeout-ms = <200>;
-        };
     };
 
     macros {
@@ -264,7 +252,7 @@
         MAC {
             bindings = <
 &kp Q             &kp W      &kp E         &kp R                       &kp T                                                             &kp Y                 &kp U  &kp I      &kp O    &kp P
-&kp A             &kp S      &kp D         &kp F                       &kp G                &kp K_MUTE                    &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt 6 SEMICOLON
+&kp A             &kp S      &kp D         &kp F                       &kp G                &kp K_MUTE                    &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
 &mt LEFT_SHIFT Z  &kp X      &kp C         &kp V                       &kp B                &lt L_SETTING TILDE           &kp GRAVE      &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
 &kp LEFT_GUI      &kp LCTRL  &kp LEFT_ALT  &lt_to_mac L_SETTING LANG2  &lt L_NUM_MAC SPACE  &lt_to_mac L_ARROW LANG1      &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
             >;
@@ -275,8 +263,8 @@
         WIN {
             bindings = <
 &kp Q             &kp W         &kp E         &kp R                       &kp T                                                               &kp Y                 &kp U  &kp I      &kp O    &kp P
-&kp A             &kp S         &kp D         &kp F                       &kp G                &kp K_MUTE                    &kp MINUS        &kp H                 &kp J  &kp K      &kp L    &kp SEMICOLON
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                       &kp B                &mo L_SETTING                 &lt L_MOUSE SQT  &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
+&kp A             &kp S         &kp D         &kp F                       &kp G                &kp K_MUTE                    &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                       &kp B                &lt L_SETTING LS(EQUAL)       &kp LS(LBKT)   &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_win L_SETTING LANG2  &lt L_NUM_WIN SPACE  &lt_to_win L_ARROW LANG1      &kp BACKSPACE    &lt L_FUNCTION ENTER                             &kp DELETE
             >;
 
@@ -303,17 +291,25 @@
 
         // 変更点4: Windows直結時(JIS誤認識状態)でも記号が正しく出るよう
         // キーコードを補正したNUMレイヤー。WINレイヤーのSPACEのみここを参照する
-        // (MACは通常のNUM_MACのまま)。
-        // 数字・ピリオド・カンマ等、JISとUSで差が出ない部分はNUM_MACと共通。
+        // (MACは通常のNUM_MACのまま)。キー配置はNUM_MACと1対1で対応させてあり、
+        // 出る文字が同じになるようキーコードだけJIS解釈に合わせて差し替えている。
+        // 数字(テンキーコード)・ピリオド・スラッシュ等、JISとUSで差が出ない部分は共通。
+        //
+        // JIS解釈での対応(左がここで送るキーコード / 右が実際に出る文字):
+        //   LS(SEMICOLON)=+   LS(NUMBER_6)=&   LS(NUMBER_7)='   LS(NUMBER_8)=(
+        //   LS(NUMBER_9)=)   EQUAL=^   LS(SQT)=*   LS(NUMBER_2)="   LS(MINUS)==
+        //   LBKT=@   RBKT=[   BSLH=]   LS(RBKT)={   LS(BSLH)=}
+        // ! # $ % はJISとUSで一致するため、読みやすさ優先で名前のまま使っている。
+        //
         // _ \ | の3つはUSキーコードの組み合わせでは物理的に作れないため、
         // Alt+テンキーコードによるUnicode直接入力マクロで代替している。
 
         NUM_WIN {
             bindings = <
-&kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp PLUS                                                   &kp EQUAL        &kp LS(NUMBER_6)  &kp LS(NUMBER_0)  &kp LS(NUMBER_8)  &kp LS(NUMBER_9)
-&kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp LS(SQT)  &kp LC(LA(KP_NUMBER_0))      &alt_underscore  &kp EXCLAMATION  &kp LBKT          &kp HASH          &kp DOLLAR        &kp PERCENT
-&mt LEFT_SHIFT KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD   &kp LS(MINUS)                &trans           &kp RBKT         &kp BSLH          &kp LS(RBKT)      &kp LS(BSLH)      &alt_backslash
-&trans                      &trans           &trans           &trans           &trans       &trans                       &trans           &trans                                                                 &alt_pipe
+&kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp LS(SEMICOLON)                                              &kp LS(NUMBER_6)  &kp LS(NUMBER_7)  &kp LS(NUMBER_8)  &kp LS(NUMBER_9)  &kp EQUAL
+&kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp LS(SQT)        &kp LC(LA(KP_NUMBER_0))      &alt_underscore  &kp EXCLAMATION   &kp LS(NUMBER_2)  &kp HASH          &kp DOLLAR        &kp PERCENT
+&mt LEFT_SHIFT KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD         &kp LS(MINUS)                &kp LBKT         &kp RBKT          &kp BSLH          &kp LS(RBKT)      &kp LS(BSLH)      &alt_backslash
+&trans                      &trans           &trans           &trans           &trans             &trans                       &trans           &trans                                                                    &alt_pipe
             >;
         };
 
@@ -343,6 +339,8 @@
 
         // SCROLL層は scroll-layers=<L_SCROLL> の受け皿専用。キーは全て透過で、
         // 下のMOUSE層がそのまま効く。
+        // 現状この層に入る手段は無い(L+;のコンボは廃止)。MOUSE層の空きキーに
+        // &mo L_SCROLL を置いて専用キーにする予定。
 
         SCROLL {
             bindings = <
