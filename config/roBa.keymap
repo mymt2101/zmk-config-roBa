@@ -66,11 +66,6 @@
             key-positions = <9 8>;
         };
 
-        delete {
-            bindings = <&kp DELETE>;
-            key-positions = <20 21>;
-        };
-
         // ベースレイヤー(L_MAC / L_WIN)は常時アクティブなので、MOUSE等が
         // 上に乗っている間もこの layers 判定で正しく振り分けられる。
 
@@ -86,14 +81,15 @@
             layers = <L_WIN>;
         };
 
-        // 右手だけでスクロール: マウス操作中(SQTホールド=MOUSE層)に L と ; を
-        // 同時ホールドすると L_SCROLL が乗り、トラックボールがスクロールに化ける
-        // (scroll-layers=<L_SCROLL>)。離すと即MOUSE層に戻る。L/; の単押しは
+        // 右手だけでスクロール: マウス操作中(内側列のSQTホールド=MOUSE層)に
+        // L と ; を同時ホールドすると L_SCROLL が乗り、トラックボールがスクロールに
+        // 化ける(scroll-layers=<L_SCROLL>)。離すと即MOUSE層に戻る。L/; の単押しは
         // MB2/透過のまま(遅延ゼロ)。マウス層限定なので通常入力には影響しない。
+        // L(20)と;(21)はホーム行で隣同士なので同時押ししやすい。
 
         scroll_hold {
             bindings = <&mo L_SCROLL>;
-            key-positions = <20 28>;
+            key-positions = <20 21>;
             layers = <L_MOUSE>;
             timeout-ms = <200>;
         };
@@ -268,8 +264,8 @@
         MAC {
             bindings = <
 &kp Q             &kp W      &kp E         &kp R                       &kp T                                                             &kp Y                 &kp U  &kp I      &kp O    &kp P
-&kp A             &kp S      &kp D         &kp F                       &kp G                &kp K_MUTE                    &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SQT
-&mt LEFT_SHIFT Z  &kp X      &kp C         &kp V                       &kp B                &mo L_SETTING                 &kp SEMICOLON  &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
+&kp A             &kp S      &kp D         &kp F                       &kp G                &kp K_MUTE                    &kp MINUS        &kp H                 &kp J  &kp K      &kp L    &kp SEMICOLON
+&mt LEFT_SHIFT Z  &kp X      &kp C         &kp V                       &kp B                &mo L_SETTING                 &lt L_MOUSE SQT  &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
 &kp LEFT_GUI      &kp LCTRL  &kp LEFT_ALT  &lt_to_mac L_SETTING LANG2  &lt L_NUM_MAC SPACE  &lt_to_mac L_ARROW LANG1      &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
             >;
 
@@ -279,8 +275,8 @@
         WIN {
             bindings = <
 &kp Q             &kp W         &kp E         &kp R                       &kp T                                                             &kp Y                 &kp U  &kp I      &kp O    &kp P
-&kp A             &kp S         &kp D         &kp F                       &kp G                &kp K_MUTE                    &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SQT
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                       &kp B                &mo L_SETTING                 &kp SEMICOLON  &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
+&kp A             &kp S         &kp D         &kp F                       &kp G                &kp K_MUTE                    &kp MINUS        &kp H                 &kp J  &kp K      &kp L    &kp SEMICOLON
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                       &kp B                &mo L_SETTING                 &lt L_MOUSE SQT  &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_win L_SETTING LANG2  &lt L_NUM_WIN SPACE  &lt_to_win L_ARROW LANG1      &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
             >;
 
