@@ -7,16 +7,19 @@
 #undef ZMK_POINTING_DEFAULT_SCRL_VAL
 
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 80
-#define L_DEFAULT      0
-#define L_APPLE        1
-#define L_FUNCTION     2
-#define L_NUM          3
-#define L_ARROW        4
-#define L_MOUSE        5
-#define L_SCROLL       6
-#define L_SETTING      7
-#define L_APPLEMOUSE   8
-#define L_NUM_WIN      9
+
+// レイヤー番号は keymap ノード内の「記述順」で決まる(この #define の数値では
+// ない)。順番を入れ替えるときは必ず下の keymap 内のノード順も同時に直すこと。
+
+#define L_MAC       0
+#define L_WIN       1
+#define L_FUNCTION  2
+#define L_NUM_MAC   3
+#define L_NUM_WIN   4
+#define L_ARROW     5
+#define L_MOUSE     6
+#define L_SCROLL    7
+#define L_SETTING   8
 
 &mt {
     // 変更点1: 高速タイピング時のCtrl/Shift誤爆対策。balanced→tap-preferred
@@ -27,7 +30,7 @@
 
 &trackball {
     // 変更点3: トラックボール誤タップ対策のため automouse-layer は廃止。
-    // MOUSEレイヤーは SQTキーのホールドで手動発動する(下記各ベースレイヤー参照)。
+    // MOUSEレイヤーはSQTキーのホールドで手動発動する(下記各ベースレイヤー参照)。
 
     scroll-layers = <L_SCROLL>;
 
@@ -63,86 +66,35 @@
             key-positions = <9 8>;
         };
 
-        delete {
-            bindings = <&kp DELETE>;
-            key-positions = <20 21>;
+        // ベースレイヤー(L_MAC / L_WIN)は常時アクティブなので、MOUSE等が
+        // 上に乗っている間もこの layers 判定で正しく振り分けられる。
+
+        redo_mac {
+            bindings = <&kp LG(LS(Z))>;
+            key-positions = <22 23 24>;
+            layers = <L_MAC>;
         };
 
         redo_win {
             bindings = <&kp LC(LS(Z))>;
             key-positions = <22 23 24>;
-            layers = <L_DEFAULT L_MOUSE>;
-        };
-
-        redo_apple {
-            bindings = <&kp LG(LS(Z))>;
-            key-positions = <22 23 24>;
-            layers = <L_APPLE L_APPLEMOUSE>;
-        };
-
-        // 右手だけでスクロール: マウス操作中(SQTホールド=MOUSE層)に L と ; を
-        // 同時ホールドすると L_SCROLL が乗り、トラックボールがスクロールに化ける
-        // (scroll-layers=<L_SCROLL>)。離すと即MOUSE層に戻る。L/; の単押しは
-        // MB2/透過のまま(遅延ゼロ)。マウス層限定なので通常入力には影響しない。
-        scroll_hold {
-            bindings = <&mo L_SCROLL>;
-            key-positions = <20 28>;
-            layers = <L_MOUSE L_APPLEMOUSE>;
-            timeout-ms = <200>;
+            layers = <L_WIN>;
         };
     };
 
     macros {
-        to_layer_0: to_layer_0 {
+        to_mac_default: to_mac_default {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
-            bindings = <&to L_DEFAULT &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
-            label = "TO_LAYER_0";
+            bindings = <&to L_MAC &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
+            label = "TO_MAC_DEFAULT";
         };
 
-        to_apple_default: to_apple_default {
+        to_win_default: to_win_default {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
-            bindings = <&to L_APPLE &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
-            label = "TO_APPLE_DEFAULT";
-        };
-
-        // BT profile -> base-layer routing. Key position fixed (H/J/K/L/SQT),
-        // BT_SEL number fixed; only the &to base-layer differs (案B 2026-06-24).
-
-        bt_h_win: bt_h_win {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 4 &to L_DEFAULT>;
-            label = "BT_H_WIN";
-        };
-
-        bt_j_mac: bt_j_mac {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 0 &to L_APPLE>;
-            label = "BT_J_MAC";
-        };
-
-        bt_k_win: bt_k_win {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 1 &to L_DEFAULT>;
-            label = "BT_K_WIN";
-        };
-
-        bt_l_ipad: bt_l_ipad {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 2 &to L_APPLE>;
-            label = "BT_L_IPAD";
-        };
-
-        bt_sqt_iphone: bt_sqt_iphone {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 3 &to L_APPLE>;
-            label = "BT_SQT_IPHONE";
+            bindings = <&to L_WIN &macro_param_1to1 &kp MACRO_PLACEHOLDER>;
+            label = "TO_WIN_DEFAULT";
         };
 
         // 変更点4: _ \ | はUSキーコードの組み合わせではJIS誤認識状態で
@@ -218,30 +170,32 @@
             #binding-cells = <1>;
         };
 
-        lt_to_layer_0: lt_to_layer_0 {
+        lt_to_mac: lt_to_mac {
             compatible = "zmk,behavior-runtime-hold-tap";
-            label = "LAYER_TAP_TO_0";
-            bindings = <&mo>, <&to_layer_0>;
+            label = "LAYER_TAP_TO_MAC";
+            bindings = <&mo>, <&to_mac_default>;
 
             #binding-cells = <2>;
             tapping-term-ms = <200>;
         };
 
-        lt_to_apple_default: lt_to_apple_default {
+        lt_to_win: lt_to_win {
             compatible = "zmk,behavior-runtime-hold-tap";
-            label = "LAYER_TAP_TO_APPLE";
-            bindings = <&mo>, <&to_apple_default>;
+            label = "LAYER_TAP_TO_WIN";
+            bindings = <&mo>, <&to_win_default>;
 
             #binding-cells = <2>;
             tapping-term-ms = <200>;
         };
+
+        // 向きは音量(cw=下げる)に合わせて cw=下スクロール。逆なら cw/ccw を入れ替える。
 
         encoder_msc_down_up: encoder_msc_down_up {
-            compatible = "zmk,behavior-sensor-rotate";
+            compatible = "zmk,behavior-runtime-sensor-rotate";
             label = "ENCODER_MSC_DOWN_UP";
             #sensor-binding-cells = <0>;
-            bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
-
+            cw-binding = <&msc SCRL_DOWN>;
+            ccw-binding = <&msc SCRL_UP>;
             tap-ms = <50>;
         };
 
@@ -255,35 +209,29 @@
         };
     };
 
-    conditional_layers {
-        compatible = "zmk,runtime-conditional-layers";
-
-        apple_mouse {
-            if-layers = <L_APPLE L_MOUSE>;
-            then-layer = <L_APPLEMOUSE>;
-        };
-    };
-
     keymap {
         compatible = "zmk,keymap";
 
-        DEFAULT {
+        MAC {
             bindings = <
-&kp Q             &kp W         &kp E         &kp R                           &kp T                                                                 &kp Y                 &kp U  &kp I      &kp O    &kp P
-&kp A             &kp S         &kp D         &kp F                           &kp G                &kp K_MUTE                        &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SQT
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                           &kp B                &mo L_SETTING                     &kp SEMICOLON  &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
-&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_layer_0 L_SETTING LANG2  &lt L_NUM_WIN SPACE  &lt_to_layer_0 L_ARROW LANG1      &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
+&kp Q             &kp W      &kp E         &kp R      &kp T                                                             &kp Y                 &kp U  &kp I      &kp O    &kp P
+&kp A             &kp S      &kp D         &kp F      &kp G                &kp LC(LG(SPACE))                    &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
+&mt LEFT_SHIFT Z  &kp X      &kp C         &kp V      &kp B                &lt L_SETTING HASH            &kp GRAVE      &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
+&kp LEFT_GUI      &kp LCTRL  &kp LEFT_ALT  &kp LANG2  &lt L_NUM_MAC SPACE  &lt_to_mac L_ARROW LANG1      &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
             >;
 
-            sensor-bindings = <&encoder_vol_down_up>;
+            // エンコーダー: 回転=スクロール、押し込み(左手中央上段)=絵文字パレット(Ctrl+Cmd+Space)。
+            // 音量・明るさは SETTING 層の右手上段キーで調整する。
+
+            sensor-bindings = <&encoder_msc_down_up>;
         };
 
-        APPLE {
+        WIN {
             bindings = <
-&kp Q             &kp W      &kp E         &kp R                                 &kp T                                                                   &kp Y                 &kp U  &kp I      &kp O    &kp P
-&kp A             &kp S      &kp D         &kp F                                 &kp G            &kp K_MUTE                              &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SQT
-&mt LEFT_SHIFT Z  &kp X      &kp C         &kp V                                 &kp B            &mo L_SETTING                           &kp SEMICOLON  &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
-&kp LEFT_GUI      &kp LCTRL  &kp LEFT_ALT  &lt_to_apple_default L_SETTING LANG2  &lt L_NUM SPACE  &lt_to_apple_default L_ARROW LANG1      &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
+&kp Q             &kp W         &kp E         &kp R                       &kp T                                                              &kp Y                 &kp U  &kp I      &kp O    &kp P
+&kp A             &kp S         &kp D         &kp F                       &kp G                &kp K_MUTE                     &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                       &kp B                &lt (L_SETTING) LS(EQUAL)      &kp LS(LBKT)   &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
+&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_win L_SETTING LANG2  &lt L_NUM_WIN SPACE  &lt_to_win L_ARROW LANG1       &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
             >;
 
             sensor-bindings = <&encoder_vol_down_up>;
@@ -291,85 +239,94 @@
 
         FUNCTION {
             bindings = <
-&none         &none         &none         &none         &none                               &none         &none         &none         &none         &none
-&kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5  &none        &none    &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp NUMBER_0
+&kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5                        &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp NUMBER_0
+&none         &none         &none         &none         &none         &none        &none    &none         &none         &none         &none         &none
 &kp F1        &kp F2        &kp F3        &kp F4        &kp F5        &kp F11      &kp F12  &kp F6        &kp F7        &kp F8        &kp F9        &kp F10
 &trans        &trans        &trans        &trans        &trans        &trans       &trans   &trans                                                  &none
             >;
         };
 
-        NUM {
+        NUM_MAC {
             bindings = <
-&kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp PLUS                                                   &kp CARET         &kp AMPERSAND      &kp TILDE       &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
-&kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp ASTERISK  &kp LC(LA(KP_NUMBER_0))      &kp UNDERSCORE  &kp EXCLAMATION   &kp AT_SIGN        &kp HASH        &kp DOLLAR            &kp PERCENT
-&mt LEFT_SHIFT KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD    &kp EQUAL                    &trans          &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE  &kp RIGHT_BRACE       &kp BACKSLASH
-&trans                      &trans           &trans           &trans           &trans        &trans                       &trans          &trans                                                                     &kp PIPE
+&kp MINUS        &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp PLUS                                     &kp EXCLAMATION  &kp SQT            &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp CARET
+&kp SLASH        &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp ASTERISK  &none          &kp UNDERSCORE  &kp AMPERSAND    &kp DOUBLE_QUOTES  &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp PERCENT
+&kp KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD    &kp EQUAL      &kp AT_SIGN     &kp HASH         &kp DOLLAR         &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp BACKSLASH
+&trans           &trans           &trans           &trans           &trans        &trans         &trans          &trans                                                                           &kp PIPE
+            >;
+        };
+
+        // 変更点4: Windows直結時(JIS誤認識状態)でも記号が正しく出るよう
+        // キーコードを補正したNUMレイヤー。WINレイヤーのSPACEのみここを参照する
+        // (MACは通常のNUM_MACのまま)。キー配置はNUM_MACと1対1で対応させてあり、
+        // 出る文字が同じになるようキーコードだけJIS解釈に合わせて差し替えている。
+        // 数字(テンキーコード)・ピリオド・スラッシュ等、JISとUSで差が出ない部分は共通。
+        //
+        // JIS解釈での対応(左がここで送るキーコード / 右が実際に出る文字):
+        //   LS(SEMICOLON)=+   LS(NUMBER_6)=&   LS(NUMBER_7)='   LS(NUMBER_8)=(
+        //   LS(NUMBER_9)=)   EQUAL=^   LS(SQT)=*   LS(NUMBER_2)="   LS(MINUS)==
+        //   LBKT=@   RBKT=[   BSLH=]   LS(RBKT)={   LS(BSLH)=}
+        // ! # $ % はJISとUSで一致するため、読みやすさ優先で名前のまま使っている。
+        //
+        // _ \ | の3つはUSキーコードの組み合わせでは物理的に作れないため、
+        // Alt+テンキーコードによるUnicode直接入力マクロで代替している。
+
+        NUM_WIN {
+            bindings = <
+&kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp LS(SEMICOLON)                                                &kp LS(NUMBER_6)  &kp LS(NUMBER_7)  &kp LS(NUMBER_8)  &kp LS(NUMBER_9)  &kp EQUAL
+&kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp LS(SQT)        &kp LC(LA(KP_NUMBER_0))      &alt_underscore  &kp EXCLAMATION   &kp LS(NUMBER_2)  &kp HASH          &kp DOLLAR        &kp PERCENT
+&mt LEFT_SHIFT KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD         &kp LS(MINUS)                &kp LBKT         &kp RBKT          &kp BSLH          &kp LS(RBKT)      &kp LS(BSLH)      &alt_backslash
+&trans                      &trans           &trans           &trans           &trans             &trans                       &trans           &trans                                                                  &alt_pipe
             >;
         };
 
         ARROW {
             bindings = <
-&trans  &trans          &kp UP_ARROW    &trans           &trans                          &trans  &trans        &kp LG(UP)    &trans         &trans
-&trans  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &trans  &kp C_MUTE      &trans  &trans  &kp LG(LEFT)  &kp LG(DOWN)  &kp LG(RIGHT)  &trans
-&trans  &trans          &trans          &trans           &trans  &trans          &trans  &trans  &trans        &trans        &trans         &trans
-&trans  &trans          &trans          &trans           &trans  &trans          &trans  &trans                                             &trans
+&trans  &kp HOME        &kp UP_ARROW    &kp END          &kp PG_UP                      &trans  &trans  &trans  &trans  &trans
+&trans  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp PG_DN  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans          &trans          &trans           &trans     &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans          &trans          &trans           &trans     &trans      &trans  &trans                          &trans
             >;
-
-            sensor-bindings = <&encoder_vol_down_up>;
         };
+
+        // MOUSE層はMac用に一本化(旧APPLE_MOUSEの条件付きレイヤーは廃止)。
+        // 上段のショートカット(デスクトップ切替/Cmd+Tab/Cmd+W)は運用を固めてから
+        // 入れ直す予定なので、いまは透過にしてある。中下段のマウスボタンは現役。
 
         MOUSE {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &kp LC(LG(LEFT))  &kp LA(TAB)  &kp LC(LG(RIGHT))  &mt LC(LS(T)) LC(W)
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB5          &mkp MB3     &mkp MB2           &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB4          &mkp MB1     &trans             &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                    &trans
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans    &trans        &trans    &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB5  &mo L_SCROLL  &mkp MB2  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB4  &mkp MB1      &trans    &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                    &trans
             >;
         };
+
+        // SCROLL層は scroll-layers=<L_SCROLL> の受け皿専用。キーは全て透過で、
+        // 下のMOUSE層がそのまま効く。
+        // MOUSE層のK位置(旧MB3)をホールドしている間だけこの層に入り、
+        // トラックボールがスクロールになる。
 
         SCROLL {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &kp LC(LG(LEFT))  &kp LA(TAB)  &kp LC(LG(RIGHT))  &mt LC(LS(T)) LC(W)
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB5          &mkp MB3     &mkp MB2           &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB4          &mkp MB1     &trans             &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                    &trans
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
             >;
         };
+
+        // SETTING層は左手中央下段(#)のホールドでのみ入る(英数キーの入口は誤爆が多いので廃止)。
+        // 右手上段: ミュート / 音量- / 音量+ / 明るさ- / 明るさ+。H=画面ロック(Ctrl+Cmd+Q)。
+        // 誤爆防止のため他は全て &none(透過させない)。
+        // BT_CLR と BTプロファイル切替は Mac 単一運用のため削除。ペアリングを
+        // やり直すときは settings_reset の uf2 を焼く。
 
         SETTING {
             bindings = <
-&bt BT_CLR   &trans  &trans  &trans  &trans                      &trans         &trans       &trans             &trans      &studio_unlock
-&trans       &trans  &trans  &trans  &trans  &trans      &trans  &bt_h_win      &bt_j_mac    &bt_k_win          &bt_l_ipad  &bt_sqt_iphone
-&rt_macro 0  &trans  &trans  &trans  &trans  &trans      &trans  &to L_DEFAULT  &to L_APPLE  &trans             &trans      &trans
-&trans       &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                     &trans
-            >;
-        };
-
-        APPLE_MOUSE {
-            bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &kp LC(LEFT)  &kp LG(TAB)  &kp LC(RIGHT)  &mt LG(LS(T)) LG(W)
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans        &trans       &trans         &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans        &trans       &trans         &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                            &trans
-            >;
-        };
-
-        // 変更点4: Windows直結時(JIS誤認識状態)でも記号が正しく出るよう
-        // キーコードを補正したNUMレイヤー。DEFAULT(Win)レイヤーのSPACEのみ
-        // ここを参照する(APPLEは通常のNUMのまま)。
-        // 数字・ピリオド・カンマ等、JISとUSで差が出ない部分はNUMと共通。
-        // _ \ | の3つはUSキーコードの組み合わせでは物理的に作れないため、
-        // Alt+テンキーコードによるUnicode直接入力マクロで代替している。
-        // ファイル末尾に配置しているのは、途中に挿入するとそれ以降の
-        // レイヤーの実インデックスがズレるため(ZMKはkeymap内の記述順で
-        // レイヤー番号が決まる。#defineの数値順ではない)。
-
-        NUM_WIN {
-            bindings = <
-&kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp PLUS                                                   &kp EQUAL        &kp LS(NUMBER_6)  &kp LS(NUMBER_0)  &kp LS(NUMBER_8)  &kp LS(NUMBER_9)
-&kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp LS(SQT)  &kp LC(LA(KP_NUMBER_0))      &alt_underscore  &kp EXCLAMATION  &kp LBKT          &kp HASH          &kp DOLLAR        &kp PERCENT
-&mt LEFT_SHIFT KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD   &kp LS(MINUS)                &trans           &kp RBKT         &kp BSLH          &kp LS(RBKT)      &kp LS(BSLH)      &alt_backslash
-&trans                      &trans           &trans           &trans           &trans       &trans                       &trans           &trans                                                                 &alt_pipe
+&none        &none  &none  &none  &none                      &kp C_MUTE  &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC
+&none        &none  &none  &none  &none  &none        &none  &kp LC(LG(Q))  &none          &none            &none                 &none
+&none        &none  &none  &none  &none  &none        &none  &none       &none              &none            &none                 &none
+&none        &none  &none  &none  &none  &none        &none  &none                                                               &none
             >;
         };
     };
