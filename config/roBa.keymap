@@ -230,7 +230,7 @@
             bindings = <
 &kp Q             &kp W         &kp E         &kp R                       &kp T                                                              &kp Y                 &kp U  &kp I      &kp O    &kp P
 &kp A             &kp S         &kp D         &kp F                       &kp G                &kp K_MUTE                     &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                       &kp B                &lt (L_SETTING) LS(EQUAL)      &kp LS(LBKT)   &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                       &kp B                &lt L_SETTING LS(EQUAL)        &kp LS(LBKT)   &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_win L_SETTING LANG2  &lt L_NUM_WIN SPACE  &lt_to_win L_ARROW LANG1       &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
             >;
 
