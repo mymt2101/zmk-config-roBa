@@ -330,17 +330,17 @@
 
         MOUSE {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &trans    &trans    &trans    &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB5  &mkp MB3  &mkp MB2  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB4  &mkp MB1  &trans    &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                &trans
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans    &trans        &trans    &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB5  &mo L_SCROLL  &mkp MB2  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB4  &mkp MB1      &trans    &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                    &trans
             >;
         };
 
         // SCROLL層は scroll-layers=<L_SCROLL> の受け皿専用。キーは全て透過で、
         // 下のMOUSE層がそのまま効く。
-        // 現状この層に入る手段は無い(L+;のコンボは廃止)。MOUSE層の空きキーに
-        // &mo L_SCROLL を置いて専用キーにする予定。
+        // MOUSE層のK位置(旧MB3)をホールドしている間だけこの層に入り、
+        // トラックボールがスクロールになる。
 
         SCROLL {
             bindings = <
