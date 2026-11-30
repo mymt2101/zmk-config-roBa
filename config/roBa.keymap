@@ -97,16 +97,6 @@
             label = "TO_WIN_DEFAULT";
         };
 
-        // BT profile -> base-layer routing. Mac 専用運用のため J(BT 0) のみ残す。
-        // Win(H/K) と iPad/iPhone(L/SQT) の枠は未使用なので削除した。
-
-        bt_j_mac: bt_j_mac {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 0 &to L_MAC>;
-            label = "BT_J_MAC";
-        };
-
         // 変更点4: _ \ | はUSキーコードの組み合わせではJIS誤認識状態で
         // 物理的に作れない(JIS配列側にしかない専用キーが必要なため)。
         // Windowsの「Alt+テンキーコード」Unicode直接入力機能で代替する。
@@ -225,13 +215,13 @@
         MAC {
             bindings = <
 &kp Q             &kp W      &kp E         &kp R      &kp T                                                             &kp Y                 &kp U  &kp I      &kp O    &kp P
-&kp A             &kp S      &kp D         &kp F      &kp G                &kp GLOBE                     &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
+&kp A             &kp S      &kp D         &kp F      &kp G                &kp LC(LG(SPACE))                    &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
 &mt LEFT_SHIFT Z  &kp X      &kp C         &kp V      &kp B                &lt L_SETTING HASH            &kp GRAVE      &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
 &kp LEFT_GUI      &kp LCTRL  &kp LEFT_ALT  &kp LANG2  &lt L_NUM_MAC SPACE  &lt_to_mac L_ARROW LANG1      &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
             >;
 
-            // エンコーダー: 回転=スクロール、押し込み(左手中央上段)=Globe。
-            // 音量は SETTING 層で回転すると変わる。
+            // エンコーダー: 回転=スクロール、押し込み(左手中央上段)=絵文字パレット(Ctrl+Cmd+Space)。
+            // 音量・明るさは SETTING 層の右手上段キーで調整する。
 
             sensor-bindings = <&encoder_msc_down_up>;
         };
@@ -327,17 +317,17 @@
 
         // SETTING層は左手中央下段(#)のホールドでのみ入る(英数キーの入口は誤爆が多いので廃止)。
         // 右手上段: ミュート / 音量- / 音量+ / 明るさ- / 明るさ+。H=画面ロック(Ctrl+Cmd+Q)。
-        // エンコーダー回転は音量、押し込みはミュート。Winへの入口(H/K/N)と iPad/iPhone(L/;)は削除済み。
+        // Z=ランタイムマクロ slot 0。誤爆防止のため他は全て &none(透過させない)。
+        // BT_CLR と BTプロファイル切替は Mac 単一運用のため削除。ペアリングを
+        // やり直すときは settings_reset の uf2 を焼く。
 
         SETTING {
             bindings = <
-&bt BT_CLR   &trans  &trans  &trans  &trans                          &kp C_MUTE     &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC
-&trans       &trans  &trans  &trans  &trans  &kp C_MUTE      &trans  &kp LC(LG(Q))  &bt_j_mac          &trans           &trans                &trans
-&rt_macro 0  &trans  &trans  &trans  &trans  &trans          &trans  &trans         &to L_MAC          &trans           &trans                &trans
-&trans       &trans  &trans  &trans  &trans  &trans          &trans  &trans                                                                   &trans
+&none        &none  &none  &none  &none                      &kp C_MUTE  &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC
+&none        &none  &none  &none  &none  &none        &none  &kp LC(LG(Q))  &none          &none            &none                 &none
+&rt_macro 0  &none  &none  &none  &none  &none        &none  &none       &none              &none            &none                 &none
+&none        &none  &none  &none  &none  &none        &none  &none                                                               &none
             >;
-
-            sensor-bindings = <&encoder_vol_down_up>;
         };
     };
 };
