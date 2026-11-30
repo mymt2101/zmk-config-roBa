@@ -80,7 +80,6 @@
             key-positions = <22 23 24>;
             layers = <L_WIN>;
         };
-
     };
 
     macros {
@@ -225,10 +224,10 @@
 
         MAC {
             bindings = <
-&kp Q             &kp W      &kp E         &kp R                       &kp T                                                             &kp Y                 &kp U  &kp I      &kp O    &kp P
-&kp A             &kp S      &kp D         &kp F                       &kp G                &kp GLOBE                     &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
-&mt LEFT_SHIFT Z  &kp X      &kp C         &kp V                       &kp B                &lt L_SETTING HASH            &kp GRAVE      &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
-&kp LEFT_GUI      &kp LCTRL  &kp LEFT_ALT  &kp LANG2                   &lt L_NUM_MAC SPACE  &lt_to_mac L_ARROW LANG1      &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
+&kp Q             &kp W      &kp E         &kp R      &kp T                                                             &kp Y                 &kp U  &kp I      &kp O    &kp P
+&kp A             &kp S      &kp D         &kp F      &kp G                &kp GLOBE                     &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
+&mt LEFT_SHIFT Z  &kp X      &kp C         &kp V      &kp B                &lt L_SETTING HASH            &kp GRAVE      &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
+&kp LEFT_GUI      &kp LCTRL  &kp LEFT_ALT  &kp LANG2  &lt L_NUM_MAC SPACE  &lt_to_mac L_ARROW LANG1      &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
             >;
 
             // エンコーダー: 回転=スクロール、押し込み(左手中央上段)=Globe。
@@ -239,10 +238,10 @@
 
         WIN {
             bindings = <
-&kp Q             &kp W         &kp E         &kp R                       &kp T                                                               &kp Y                 &kp U  &kp I      &kp O    &kp P
-&kp A             &kp S         &kp D         &kp F                       &kp G                &kp K_MUTE                    &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                       &kp B                &lt L_SETTING LS(EQUAL)       &kp LS(LBKT)   &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
-&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_win L_SETTING LANG2  &lt L_NUM_WIN SPACE  &lt_to_win L_ARROW LANG1      &kp BACKSPACE    &lt L_FUNCTION ENTER                             &kp DELETE
+&kp Q             &kp W         &kp E         &kp R                       &kp T                                                              &kp Y                 &kp U  &kp I      &kp O    &kp P
+&kp A             &kp S         &kp D         &kp F                       &kp G                &kp K_MUTE                     &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                       &kp B                &lt (L_SETTING) LS(EQUAL)      &kp LS(LBKT)   &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
+&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_win L_SETTING LANG2  &lt L_NUM_WIN SPACE  &lt_to_win L_ARROW LANG1       &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
             >;
 
             sensor-bindings = <&encoder_vol_down_up>;
@@ -259,10 +258,10 @@
 
         NUM_MAC {
             bindings = <
-&kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp PLUS                                                   &kp AMPERSAND     &kp SQT            &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp CARET
-&kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp ASTERISK  &none                        &kp UNDERSCORE  &kp EXCLAMATION   &kp DOUBLE_QUOTES  &kp HASH              &kp DOLLAR             &kp PERCENT
-&kp KP_NUMBER_0             &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD    &kp EQUAL                   &kp AT_SIGN     &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp BACKSLASH
-&trans                      &trans           &trans           &trans           &trans        &trans                       &trans          &trans                                                                            &kp PIPE
+&kp MINUS        &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp PLUS                                     &kp EXCLAMATION  &kp SQT            &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp CARET
+&kp SLASH        &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp ASTERISK  &none          &kp UNDERSCORE  &kp AMPERSAND    &kp DOUBLE_QUOTES  &kp LEFT_BRACKET      &kp RIGHT_BRACKET      &kp PERCENT
+&kp KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD    &kp EQUAL      &kp AT_SIGN     &kp HASH         &kp DOLLAR         &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp BACKSLASH
+&trans           &trans           &trans           &trans           &trans        &trans         &trans          &trans                                                                           &kp PIPE
             >;
         };
 
@@ -283,10 +282,10 @@
 
         NUM_WIN {
             bindings = <
-&kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp LS(SEMICOLON)                                              &kp LS(NUMBER_6)  &kp LS(NUMBER_7)  &kp LS(NUMBER_8)  &kp LS(NUMBER_9)  &kp EQUAL
+&kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp LS(SEMICOLON)                                                &kp LS(NUMBER_6)  &kp LS(NUMBER_7)  &kp LS(NUMBER_8)  &kp LS(NUMBER_9)  &kp EQUAL
 &kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp LS(SQT)        &kp LC(LA(KP_NUMBER_0))      &alt_underscore  &kp EXCLAMATION   &kp LS(NUMBER_2)  &kp HASH          &kp DOLLAR        &kp PERCENT
 &mt LEFT_SHIFT KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD         &kp LS(MINUS)                &kp LBKT         &kp RBKT          &kp BSLH          &kp LS(RBKT)      &kp LS(BSLH)      &alt_backslash
-&trans                      &trans           &trans           &trans           &trans             &trans                       &trans           &trans                                                                    &alt_pipe
+&trans                      &trans           &trans           &trans           &trans             &trans                       &trans           &trans                                                                  &alt_pipe
             >;
         };
 
@@ -332,10 +331,10 @@
 
         SETTING {
             bindings = <
-&bt BT_CLR   &trans  &trans  &trans  &trans                         &kp C_MUTE  &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC
+&bt BT_CLR   &trans  &trans  &trans  &trans                          &kp C_MUTE     &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC
 &trans       &trans  &trans  &trans  &trans  &kp C_MUTE      &trans  &kp LC(LG(Q))  &bt_j_mac          &trans           &trans                &trans
-&rt_macro 0  &trans  &trans  &trans  &trans  &trans          &trans  &trans      &to L_MAC          &trans           &trans                &trans
-&trans       &trans  &trans  &trans  &trans  &trans          &trans  &trans                                                                &trans
+&rt_macro 0  &trans  &trans  &trans  &trans  &trans          &trans  &trans         &to L_MAC          &trans           &trans                &trans
+&trans       &trans  &trans  &trans  &trans  &trans          &trans  &trans                                                                   &trans
             >;
 
             sensor-bindings = <&encoder_vol_down_up>;
