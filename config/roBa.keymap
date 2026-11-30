@@ -98,42 +98,14 @@
             label = "TO_WIN_DEFAULT";
         };
 
-        // BT profile -> base-layer routing. Key position fixed (H/J/K/L/SQT),
-        // BT_SEL number fixed; only the &to base-layer differs (案B 2026-06-24).
-
-        bt_h_win: bt_h_win {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 4 &to L_WIN>;
-            label = "BT_H_WIN";
-        };
+        // BT profile -> base-layer routing. Mac 専用運用のため J(BT 0) のみ残す。
+        // Win(H/K) と iPad/iPhone(L/SQT) の枠は未使用なので削除した。
 
         bt_j_mac: bt_j_mac {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&bt BT_SEL 0 &to L_MAC>;
             label = "BT_J_MAC";
-        };
-
-        bt_k_win: bt_k_win {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 1 &to L_WIN>;
-            label = "BT_K_WIN";
-        };
-
-        bt_l_ipad: bt_l_ipad {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 2 &to L_MAC>;
-            label = "BT_L_IPAD";
-        };
-
-        bt_sqt_iphone: bt_sqt_iphone {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&bt BT_SEL 3 &to L_MAC>;
-            label = "BT_SQT_IPHONE";
         };
 
         // 変更点4: _ \ | はUSキーコードの組み合わせではJIS誤認識状態で
@@ -227,12 +199,14 @@
             tapping-term-ms = <200>;
         };
 
+        // 向きは音量(cw=下げる)に合わせて cw=下スクロール。逆なら cw/ccw を入れ替える。
+
         encoder_msc_down_up: encoder_msc_down_up {
-            compatible = "zmk,behavior-sensor-rotate";
+            compatible = "zmk,behavior-runtime-sensor-rotate";
             label = "ENCODER_MSC_DOWN_UP";
             #sensor-binding-cells = <0>;
-            bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
-
+            cw-binding = <&msc SCRL_DOWN>;
+            ccw-binding = <&msc SCRL_UP>;
             tap-ms = <50>;
         };
 
@@ -252,12 +226,15 @@
         MAC {
             bindings = <
 &kp Q             &kp W      &kp E         &kp R                       &kp T                                                             &kp Y                 &kp U  &kp I      &kp O    &kp P
-&kp A             &kp S      &kp D         &kp F                       &kp G                &kp K_MUTE                    &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
-&mt LEFT_SHIFT Z  &kp X      &kp C         &kp V                       &kp B                &lt L_SETTING TILDE           &kp GRAVE      &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
-&kp LEFT_GUI      &kp LCTRL  &kp LEFT_ALT  &lt_to_mac L_SETTING LANG2  &lt L_NUM_MAC SPACE  &lt_to_mac L_ARROW LANG1      &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
+&kp A             &kp S      &kp D         &kp F                       &kp G                &kp GLOBE                     &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
+&mt LEFT_SHIFT Z  &kp X      &kp C         &kp V                       &kp B                &lt L_SETTING HASH            &kp GRAVE      &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
+&kp LEFT_GUI      &kp LCTRL  &kp LEFT_ALT  &kp LANG2                   &lt L_NUM_MAC SPACE  &lt_to_mac L_ARROW LANG1      &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
             >;
 
-            sensor-bindings = <&encoder_vol_down_up>;
+            // エンコーダー: 回転=スクロール、押し込み(左手中央上段)=Globe。
+            // 音量は SETTING 層で回転すると変わる。
+
+            sensor-bindings = <&encoder_msc_down_up>;
         };
 
         WIN {
@@ -283,8 +260,8 @@
         NUM_MAC {
             bindings = <
 &kp MINUS                   &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp PLUS                                                   &kp AMPERSAND     &kp SQT            &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS  &kp CARET
-&kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp ASTERISK  &kp LC(LA(KP_NUMBER_0))      &kp UNDERSCORE  &kp EXCLAMATION   &kp DOUBLE_QUOTES  &kp HASH              &kp DOLLAR             &kp PERCENT
-&mt LEFT_SHIFT KP_NUMBER_0  &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD    &kp EQUAL                    &kp AT_SIGN     &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp BACKSLASH
+&kp SLASH                   &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp ASTERISK  &none                        &kp UNDERSCORE  &kp EXCLAMATION   &kp DOUBLE_QUOTES  &kp HASH              &kp DOLLAR             &kp PERCENT
+&kp KP_NUMBER_0             &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp PERIOD    &kp EQUAL                   &kp AT_SIGN     &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE        &kp RIGHT_BRACE        &kp BACKSLASH
 &trans                      &trans           &trans           &trans           &trans        &trans                       &trans          &trans                                                                            &kp PIPE
             >;
         };
@@ -315,13 +292,11 @@
 
         ARROW {
             bindings = <
-&trans  &trans          &kp UP_ARROW    &trans           &trans                          &trans  &trans  &trans  &trans  &trans
-&trans  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &trans  &kp C_MUTE      &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans          &trans          &trans           &trans  &trans          &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans          &trans          &trans           &trans  &trans          &trans  &trans                          &trans
+&trans  &kp HOME        &kp UP_ARROW    &kp END          &kp PG_UP                      &trans  &trans  &trans  &trans  &trans
+&trans  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp PG_DN  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans          &trans          &trans           &trans     &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans          &trans          &trans           &trans     &trans      &trans  &trans                          &trans
             >;
-
-            sensor-bindings = <&encoder_vol_down_up>;
         };
 
         // MOUSE層はMac用に一本化(旧APPLE_MOUSEの条件付きレイヤーは廃止)。
@@ -351,13 +326,19 @@
             >;
         };
 
+        // SETTING層は左手中央下段(#)のホールドでのみ入る(英数キーの入口は誤爆が多いので廃止)。
+        // 右手上段: ミュート / 音量- / 音量+ / 明るさ- / 明るさ+。H=画面ロック(Ctrl+Cmd+Q)。
+        // エンコーダー回転は音量、押し込みはミュート。Winへの入口(H/K/N)と iPad/iPhone(L/;)は削除済み。
+
         SETTING {
             bindings = <
-&bt BT_CLR   &trans  &trans  &trans  &trans                      &trans     &trans     &trans     &trans      &studio_unlock
-&trans       &trans  &trans  &trans  &trans  &trans      &trans  &bt_h_win  &bt_j_mac  &bt_k_win  &bt_l_ipad  &bt_sqt_iphone
-&rt_macro 0  &trans  &trans  &trans  &trans  &trans      &trans  &to L_WIN  &to L_MAC  &trans     &trans      &trans
-&trans       &trans  &trans  &trans  &trans  &trans      &trans  &trans                                       &trans
+&bt BT_CLR   &trans  &trans  &trans  &trans                         &kp C_MUTE  &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC
+&trans       &trans  &trans  &trans  &trans  &kp C_MUTE      &trans  &kp LC(LG(Q))  &bt_j_mac          &trans           &trans                &trans
+&rt_macro 0  &trans  &trans  &trans  &trans  &trans          &trans  &trans      &to L_MAC          &trans           &trans                &trans
+&trans       &trans  &trans  &trans  &trans  &trans          &trans  &trans                                                                &trans
             >;
+
+            sensor-bindings = <&encoder_vol_down_up>;
         };
     };
 };
