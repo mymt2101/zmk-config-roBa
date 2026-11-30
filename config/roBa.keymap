@@ -317,7 +317,7 @@
 
         // SETTING層は左手中央下段(#)のホールドでのみ入る(英数キーの入口は誤爆が多いので廃止)。
         // 右手上段: ミュート / 音量- / 音量+ / 明るさ- / 明るさ+。H=画面ロック(Ctrl+Cmd+Q)。
-        // Z=ランタイムマクロ slot 0。誤爆防止のため他は全て &none(透過させない)。
+        // 誤爆防止のため他は全て &none(透過させない)。
         // BT_CLR と BTプロファイル切替は Mac 単一運用のため削除。ペアリングを
         // やり直すときは settings_reset の uf2 を焼く。
 
@@ -325,7 +325,7 @@
             bindings = <
 &none        &none  &none  &none  &none                      &kp C_MUTE  &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC
 &none        &none  &none  &none  &none  &none        &none  &kp LC(LG(Q))  &none          &none            &none                 &none
-&rt_macro 0  &none  &none  &none  &none  &none        &none  &none       &none              &none            &none                 &none
+&none        &none  &none  &none  &none  &none        &none  &none       &none              &none            &none                 &none
 &none        &none  &none  &none  &none  &none        &none  &none                                                               &none
             >;
         };
