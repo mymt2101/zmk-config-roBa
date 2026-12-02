@@ -213,7 +213,7 @@
 
         MAC {
             bindings = <
-&kp Q             &kp W      &kp E         &kp R      &kp T                                                             &kp Y                 &kp U  &kp I      &kp O    &kp P
+&kp Q             &kp W      &kp E         &kp R      &kp T                                                             &kp Y                 &kp U  &kp I      &lt L_SCROLL O  &kp P
 &kp A             &kp S      &kp D         &kp F      &kp G                &kp LC(LG(SPACE))             &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
 &mt LEFT_SHIFT Z  &kp X      &kp C         &kp V      &kp B                &lt L_SETTING HASH            &kp GRAVE      &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
 &kp LEFT_GUI      &kp LCTRL  &kp LEFT_ALT  &kp LANG2  &lt L_NUM_MAC SPACE  &lt_to_mac L_ARROW LANG1      &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
@@ -227,7 +227,7 @@
 
         WIN {
             bindings = <
-&kp Q             &kp W         &kp E         &kp R                       &kp T                                                              &kp Y                 &kp U  &kp I      &kp O    &kp P
+&kp Q             &kp W         &kp E         &kp R                       &kp T                                                              &kp Y                 &kp U  &kp I      &lt L_SCROLL O  &kp P
 &kp A             &kp S         &kp D         &kp F                       &kp G                &kp K_MUTE                     &kp MINUS      &kp H                 &kp J  &kp K      &kp L    &lt L_MOUSE SEMICOLON
 &mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                       &kp B                &lt L_SETTING LS(EQUAL)        &kp LS(LBKT)   &kp N                 &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_win L_SETTING LANG2  &lt L_NUM_WIN SPACE  &lt_to_win L_ARROW LANG1       &kp BACKSPACE  &lt L_FUNCTION ENTER                             &kp DELETE
@@ -294,22 +294,22 @@
         // MOUSE層はMac用に一本化(旧APPLE_MOUSEの条件付きレイヤーは廃止)。
         // 上段のショートカット(デスクトップ切替/Cmd+Tab/Cmd+W)は運用を固めてから
         // 入れ直す予定なので、いまは透過にしてある。中下段のマウスボタンは現役。
-        // 左手 D / F = 前のページ / 次のページ(Cmd+[ / Cmd+])。Safari は MB4/MB5
-        // (戻る/進むボタン)に反応しないので、キーボードショートカットで送る。
+        // 右手 U / O = 前のページ / 次のページ(Cmd+[ / Cmd+])。Safari は MB4/MB5
+        // (戻る/進むボタン)に反応しないので、キーボードショートカットで送る(ARROW層と同じ位置)。
 
         MOUSE {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &trans    &trans        &trans    &trans
-&trans  &trans  &kp LG(LBKT)  &kp LG(RBKT)  &trans  &trans      &trans  &trans  &mkp MB5  &mo L_SCROLL  &mkp MB2  &trans
+&trans  &trans  &trans  &trans  &trans                      &trans  &kp LG(LBKT)  &trans  &kp LG(RBKT)  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB5  &mkp MB1  &mkp MB2  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB4  &mkp MB1      &trans    &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                    &trans
             >;
         };
 
         // SCROLL層は scroll-layers=<L_SCROLL> の受け皿専用。キーは全て透過で、
-        // 下のMOUSE層がそのまま効く。
-        // MOUSE層のK位置(旧MB3)をホールドしている間だけこの層に入り、
-        // トラックボールがスクロールになる。
+        // 下のベース層がそのまま効く。
+        // ベース層(MAC/WIN)の O を長押ししている間だけこの層に入り、
+        // トラックボールがスクロールになる(1キーで完結。旧: MOUSE層のK長押し)。
 
         SCROLL {
             bindings = <
@@ -321,8 +321,8 @@
         };
 
         // SETTING層は左手中央下段(#)のホールドでのみ入る(英数キーの入口は誤爆が多いので廃止)。
-        // 右手上段: ミュート / 音量- / 音量+ / 明るさ- / 明るさ+。H=画面ロック(Ctrl+Cmd+Q)。
-        // M=範囲スクリーンショット(Cmd+Shift+4)。ロックの H とは隣接させていない。
+        // 右手上段: ミュート / 音量- / 音量+ / 明るさ- / 明るさ+。右手人差し指中央(ベースの - の位置)=画面ロック(Ctrl+Cmd+Q)。
+        // M=範囲スクリーンショット(Cmd+Shift+4)。
         // 誤爆防止のため他は全て &none(透過させない)。
         // BT_CLR と BTプロファイル切替は Mac 単一運用のため削除。ペアリングを
         // やり直すときは settings_reset の uf2 を焼く。
@@ -330,7 +330,7 @@
         SETTING {
             bindings = <
 &none  &none  &none  &none  &none                    &kp C_MUTE     &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC
-&none  &none  &none  &none  &none  &none      &none  &kp LC(LG(Q))  &none              &none            &none                 &none
+&none  &none  &none  &none  &none  &none      &kp LC(LG(Q))  &none  &none              &none            &none                 &none
 &none  &none  &none  &none  &none  &none      &none  &none          &kp LG(LS(N4))     &none            &none                 &none
 &none  &none  &none  &none  &none  &none      &none  &none                                                                    &none
             >;
