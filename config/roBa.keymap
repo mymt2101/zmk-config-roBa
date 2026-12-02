@@ -278,10 +278,14 @@
             >;
         };
 
+        // 右手は Mac のウィンドウ操作。左手の矢印と同じ逆T字で Ctrl+矢印:
+        //   I=Mission Control(Ctrl+↑) / K=アプリExposé(Ctrl+↓) / J,L=デスクトップ切替(Ctrl+←/→)
+        // U / O = 前のページ / 次のページ(Cmd+[ / Cmd+])。Safari 等で使う。
+
         ARROW {
             bindings = <
-&trans  &kp HOME        &kp UP_ARROW    &kp END          &kp PG_UP                      &trans  &trans  &trans  &trans  &trans
-&trans  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp PG_DN  &trans      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp HOME        &kp UP_ARROW    &kp END          &kp PG_UP                      &trans  &kp LG(LBKT)     &kp LC(UP_ARROW)    &kp LG(RBKT)      &trans
+&trans  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp PG_DN  &trans      &trans  &trans  &kp LC(LEFT_ARROW)  &kp LC(DOWN_ARROW)  &kp LC(RIGHT_ARROW)  &trans
 &trans  &trans          &trans          &trans           &trans     &trans      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans          &trans          &trans           &trans     &trans      &trans  &trans                          &trans
             >;
@@ -290,11 +294,13 @@
         // MOUSE層はMac用に一本化(旧APPLE_MOUSEの条件付きレイヤーは廃止)。
         // 上段のショートカット(デスクトップ切替/Cmd+Tab/Cmd+W)は運用を固めてから
         // 入れ直す予定なので、いまは透過にしてある。中下段のマウスボタンは現役。
+        // 左手 D / F = 前のページ / 次のページ(Cmd+[ / Cmd+])。Safari は MB4/MB5
+        // (戻る/進むボタン)に反応しないので、キーボードショートカットで送る。
 
         MOUSE {
             bindings = <
 &trans  &trans  &trans  &trans  &trans                      &trans  &trans    &trans        &trans    &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB5  &mo L_SCROLL  &mkp MB2  &trans
+&trans  &trans  &kp LG(LBKT)  &kp LG(RBKT)  &trans  &trans      &trans  &trans  &mkp MB5  &mo L_SCROLL  &mkp MB2  &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB4  &mkp MB1      &trans    &trans
 &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                    &trans
             >;
@@ -316,6 +322,7 @@
 
         // SETTING層は左手中央下段(#)のホールドでのみ入る(英数キーの入口は誤爆が多いので廃止)。
         // 右手上段: ミュート / 音量- / 音量+ / 明るさ- / 明るさ+。H=画面ロック(Ctrl+Cmd+Q)。
+        // M=範囲スクリーンショット(Cmd+Shift+4)。ロックの H とは隣接させていない。
         // 誤爆防止のため他は全て &none(透過させない)。
         // BT_CLR と BTプロファイル切替は Mac 単一運用のため削除。ペアリングを
         // やり直すときは settings_reset の uf2 を焼く。
@@ -324,7 +331,7 @@
             bindings = <
 &none  &none  &none  &none  &none                    &kp C_MUTE     &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC
 &none  &none  &none  &none  &none  &none      &none  &kp LC(LG(Q))  &none              &none            &none                 &none
-&none  &none  &none  &none  &none  &none      &none  &none          &none              &none            &none                 &none
+&none  &none  &none  &none  &none  &none      &none  &none          &kp LG(LS(N4))     &none            &none                 &none
 &none  &none  &none  &none  &none  &none      &none  &none                                                                    &none
             >;
         };
